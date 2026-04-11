@@ -64,7 +64,14 @@ let GITHUB_CONFIG = {
   owner: '',
   repo: '',
   branch: 'main',
-  basePath: 'wod20-compendium-pt-br'
+  basePath: 'wod20-compendium-pt-br',
+  forceLocal: false
+};
+
+const isLocalActive = () => {
+    if (GITHUB_CONFIG.forceLocal) return true;
+    const host = window.location.hostname;
+    return (host === 'localhost' || host === '127.0.0.1');
 };
 
 const detailContentEl       = g('detailContent');
@@ -232,9 +239,21 @@ function loadGitHubConfig() {
   const saved = localStorage.getItem(STORAGE_KEYS.GITHUB);
   if (saved) {
     GITHUB_CONFIG = { ...GITHUB_CONFIG, ...JSON.parse(saved) };
-    githubStatusEl.style.display = 'block';
-    githubStatusEl.textContent = 'GitHub: On';
-    githubStatusEl.style.background = 'var(--accent-dim)';
+    g('ghToken').value = GITHUB_CONFIG.token;
+    g('ghOwner').value = GITHUB_CONFIG.owner;
+    g('ghForceLocal').checked = GITHUB_CONFIG.forceLocal;
+    
+    if (isLocalActive()) {
+        githubStatusEl.style.display = 'block';
+        githubStatusEl.textContent = 'Modo Local';
+        githubStatusEl.style.background = '#2a3a5a';
+        githubStatusEl.title = 'Salvando no Servidor Flask local';
+    } else {
+        githubStatusEl.style.display = 'block';
+        githubStatusEl.textContent = 'GitHub: On';
+        githubStatusEl.style.background = 'var(--accent-dim)';
+        githubStatusEl.title = 'Salvando via GitHub API';
+    }
   } else {
     githubStatusEl.style.display = 'block';
     githubStatusEl.textContent = 'Local Mode';
@@ -248,7 +267,8 @@ function saveGitHubConfigUI() {
     owner: g('ghOwner').value.trim(),
     repo: g('ghRepo').value.trim(),
     branch: g('ghBranch').value.trim() || 'main',
-    basePath: g('ghPath').value.trim() || 'wod20-compendium-pt-br'
+    basePath: g('ghPath').value.trim() || 'wod20-compendium-pt-br',
+    forceLocal: g('ghForceLocal').checked
   };
   
   if (!config.token || !config.owner || !config.repo) {
@@ -854,7 +874,7 @@ btnEdit.addEventListener('click', async () => {
         }
         
         try {
-            if (GITHUB_CONFIG.token) {
+            if (GITHUB_CONFIG.token && !isLocalActive()) {
               toast("Salvando no GitHub...");
               const idx = allEntries.findIndex(e => e._id === itemData._id);
               if (idx !== -1) allEntries[idx] = itemData;
@@ -901,7 +921,7 @@ btnDelete.addEventListener('click', async () => {
     if (!confirm('Tem certeza que deseja deletar permanentemente este registro do compêndio?')) return;
     
     try {
-    if (GITHUB_CONFIG.token) {
+    if (GITHUB_CONFIG.token && !isLocalActive()) {
       toast("Deletando no GitHub...");
       allEntries = allEntries.filter(e => e._id !== activeEntry._id);
       const jsonl = allEntries.map(e => JSON.stringify(e)).join('\n') + '\n';
@@ -939,7 +959,7 @@ if(btnNewRecord) {
             _id: genId(), 
             name: "Novo Item", 
             type: "Power", 
-            img: "systems/worldofdarkness/assets/img/items/power_vampire.svg",
+            img: "../systems/worldofdarkness/assets/img/items/power_vampire.svg",
             system: {
                 iscreated: true,
                 isactive: false,

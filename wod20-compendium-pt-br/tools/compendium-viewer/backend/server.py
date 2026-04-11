@@ -37,9 +37,10 @@ def serve_icons(filename):
         return send_from_directory(os.path.join(MODULE_DIR, "icons"), filename)
     return "Not Found", 404
 
+@app.route('/packs/<path:filename>')
 @app.route('/wod20-compendium-pt-br/packs/<path:filename>')
 def serve_packs(filename):
-    # Rota necessaria pois o app.js puxa os packs cruzando pasta local
+    # Rota para servir os packs localmente (suporta ambos caminhos)
     path = os.path.join(PACKS_DIR, filename)
     if os.path.exists(path):
         return send_file(path)
