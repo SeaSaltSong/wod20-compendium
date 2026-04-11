@@ -1,0 +1,131 @@
+{
+  "id": "wod20-compendium-pt-br",
+  "title": "WoD 20 Compêndio (PT-BR)",
+  "description": "Um módulo contendo compêndios para a edição de 20º aniversário de Mundo das Trevas",
+  "version": "1.0.3",
+  "library": "false",
+  "compatibility": {
+    "minimum": 10,
+    "verified": 13,
+    "maximum": 13
+  },
+  "authors": [
+    {
+      "name": "SeaSaltSong",
+      "email": "SeaSaltSong@gmail.com",
+      "discord": "@SeaSaltSong",
+      "url": "https://github.com/SeaSaltSong"
+    }
+  ],
+  "packs": [
+    {
+      "label": "V20 - Compêndio",
+      "name": "V20-Compendium",
+      "path": "./packs/V20-Compendium.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "C20 - Compêndio",
+      "name": "C20-Compendium",
+      "path": "./packs/C20-Compendium.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "W20 - Compêndio",
+      "name": "W20-Compendium",
+      "path": "./packs/W20-Compendium.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "WoD20 - Fichas",
+      "name": "WoD20-Actors",
+      "path": "./packs/WoD20-Actors.db",
+      "type": "Actor",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "WoD20 - Referência de Regras",
+      "name": "WoD20-RulesReference",
+      "path": "./packs/WoD20-RulesReference.db",
+      "type": "JournalEntry",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Rituais Adicionais",
+      "name": "M20-Additional-Rotes",
+      "path": "./packs/Grandsome/M20-Additional-Rotes.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Armaduras",
+      "name": "M20-Armor",
+      "path": "./packs/Grandsome/M20-Armor.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Manobras",
+      "name": "M20-manoeuvres",
+      "path": "./packs/Grandsome/M20-manoeuvres.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Qualidades e Defeitos",
+      "name": "M20-MeritsFlaws",
+      "path": "./packs/Grandsome/M20-MeritsFlaws.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Rituais Padrão",
+      "name": "M20-Standard-Rotes",
+      "path": "./packs/Grandsome/M20-Standard-Rotes.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Armas de Lâmina",
+      "name": "M20-Weapons-Blades",
+      "path": "./packs/Grandsome/M20-Weapons-Blades.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Armas de Impacto",
+      "name": "M20-Weapons-Clubs",
+      "path": "./packs/Grandsome/M20-Weapons-Clubs.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Armas de Fogo",
+      "name": "M20-Weapons-Firearms",
+      "path": "./packs/Grandsome/M20-Weapons-Firearms.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Armas Improvisadas",
+      "name": "M20-Weapons-FistsImprovised",
+      "path": "./packs/Grandsome/M20-Weapons-FistsImprovised.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    },
+    {
+      "label": "M20 - Armas Naturais",
+      "name": "M20-Weapons-Naturals",
+      "path": "./packs/Grandsome/M20-Weapons-Naturals.db",
+      "type": "Item",
+      "system": "worldofdarkness"
+    }
+  ],
+  "url": "https://github.com/SeaSaltSong/wod20-compendium",
+  "manifest": "https://raw.githubusercontent.com/SeaSaltSong/wod20-compendium/main/module.json",
+  "download": "https://github.com/SeaSaltSong/wod20-compendium/releases/download/v1.0.3-HOTFIX/module.zip",
+  "bugs": "https://github.com/pcdoyle/wod20-compendium/issues"
+}

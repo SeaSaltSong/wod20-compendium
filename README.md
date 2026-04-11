@@ -1,4 +1,32 @@
-# WoD20-Compendium
+# WoD20-Compendium (Tradução PT-BR)
+Módulo de compêndios traduzidos para o sistema World of Darkness 20th Anniversary no Foundry VTT.
+
+## 🇧🇷 Tradução PT-BR
+Este repositório é um fork do projeto original, focado na tradução completa para o Português do Brasil e na inclusão de ferramentas de gerenciamento.
+
+---
+
+## 🛠️ Ferramentas do Desenvolvedor
+
+### 1. Compendium Viewer & Editor
+Localizado em `tools/compendium-viewer/`, esta é uma ferramenta web para visualizar e editar os arquivos `.db` do Foundry sem precisar abrir o jogo.
+
+- **Modos de Operação**:
+  - **Local**: Conecta a um servidor Flask (`backend/server.py`) para edição direta nos arquivos do seu computador.
+  - **Nuvem (GitHub API)**: Permite edição colaborativa direta pelo navegador. Integrado com a API do GitHub para realizar commits automáticos.
+- **Funcionalidades**:
+  - Visualização formatada de Poderes, Itens e Referências.
+  - Persistência de filtros e histórico de buscas.
+  - Interface temática Gótica/Vampiro.
+
+### 2. Gerador de Releases
+Localizado em `tools/buildrelease/build_release.py`, este script automatiza a criação do pacote de distribuição.
+- Lê a versão automaticamente do `module.json`.
+- Gera um `.zip` limpo na pasta `Releases/` na raiz do projeto, ignorando arquivos de backup e ferramentas.
+
+---
+
+# Original README
 A Compendium for use with JohanFalt's [WoD 20 system](https://github.com/JohanFalt/Foundry_WoD20) for Foundry
 
 # Install

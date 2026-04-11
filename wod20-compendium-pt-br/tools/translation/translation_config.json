@@ -1,0 +1,55 @@
+{
+  "global_settings": {
+    "target_databases": [
+      "V20-Compendium.db"
+    ]
+  },
+  "pdf_settings": {
+    "default_pdf_path": "wod20-compendium-pt-br/tools/translation/data/Vampiro_a_Mascara_Edicao_de_20_Aniversario.pdf",
+    "default_txt_path": "wod20-compendium-pt-br/tools/translation/data/Vampiro_a_Mascara_Edicao_de_20_Aniversario.txt"
+  },
+  "sections": {
+    "power": {
+      "description": "Disciplinas Vampíricas e Poderes",
+      "start_page": 137,
+      "end_page": 242,
+      "output_file": "wod20-compendium-pt-br/tools/translation/data/v20_powers_detailed.json"
+    },
+    "background": {
+      "description": "Antecedentes de Criação de Personagem",
+      "start_page": 120,
+      "end_page": 127,
+      "output_file": "wod20-compendium-pt-br/tools/translation/data/v20_backgrounds.json"
+    },
+    "feature": {
+      "description": "Qualidades (Merits)",
+      "start_page": 489,
+      "end_page": 485,
+      "output_file": "wod20-compendium-pt-br/tools/translation/data/v20_merits.json"
+    },
+    "flaw": {
+      "description": "Defeitos (Flaws)",
+      "start_page": 489,
+      "end_page": 495,
+      "output_file": "wod20-compendium-pt-br/tools/translation/data/v20_flaws.json"
+    },
+    "armor": {
+      "description": "Lista de Armaduras",
+      "start_page": 289,
+      "end_page": 289,
+      "output_file": "wod20-compendium-pt-br/tools/translation/data/v20_armors.json"
+    },
+    "weapon": {
+      "description": "Armas Brancas e de Fogo",
+      "start_page": 289,
+      "end_page": 290,
+      "output_file": "wod20-compendium-pt-br/tools/translation/data/v20_weapons.json"
+    },
+    "maneuver": {
+      "description": "Manobras de Combate e Sistemas Especiais",
+      "start_page": 283,
+      "end_page": 290,
+      "output_file": "wod20-compendium-pt-br/tools/translation/data/v20_maneuvers.json"
+    }
+  }
+}

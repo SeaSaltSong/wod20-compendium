@@ -1,0 +1,3 @@
+argostranslate>=1.11.0
+pymupdf>=1.23.0
+langdetect>=1.0.9
