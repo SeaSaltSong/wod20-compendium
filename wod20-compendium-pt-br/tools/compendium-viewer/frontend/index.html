@@ -54,26 +54,29 @@
     <main class="main-content">
       <div class="list-panel" id="listPanel">
         <div class="list-panel__toolbar">
-          <span class="list-count" id="listCount">— itens</span>
-          
-          <button id="btn-new-record" class="btn-crud btn-primary" title="Adicionar Novo Registro à Base Original">
-            <span class="material-symbols-outlined">add_circle</span> Novo
-          </button>
-          
-          <div class="top-bar__actions" style="display:flex; gap:8px; align-items:center;">
-             <button id="btnSettings" class="btn-crud" title="Configurar GitHub">
-               <span class="material-symbols-outlined">settings</span>
-             </button>
-             <div id="githubStatus" class="brand-sub" style="background:var(--bg-card); display:none; border:1px solid var(--border);">Local</div>
+          <div class="toolbar-group">
+            <span class="list-count" id="listCount">— itens</span>
+            <button id="btn-new-record" class="btn-crud btn-primary" title="Adicionar Novo Registro à Base Original">
+              <span class="material-symbols-outlined">add_circle</span> Novo
+            </button>
           </div>
+          
+          <div class="toolbar-group">
+            <div class="top-bar__actions" style="display:flex; gap:8px; align-items:center;">
+               <button id="btnSettings" class="btn-crud" title="Configurar GitHub">
+                 <span class="material-symbols-outlined">settings</span>
+               </button>
+               <div id="githubStatus" class="brand-sub" style="background:var(--bg-card); display:none; border:1px solid var(--border);">Local Mode</div>
+            </div>
 
-          <div class="sort-wrap">
-            <label>Ordenar:</label>
-            <select id="sortSelect" class="filter-select filter-select--sm">
-              <option value="name">Nome</option>
-              <option value="level">Nível</option>
-              <option value="type">Tipo</option>
-            </select>
+            <div class="sort-wrap">
+              <label>Ordenar:</label>
+              <select id="sortSelect" class="filter-select filter-select--sm">
+                <option value="name">Nome</option>
+                <option value="level">Nível</option>
+                <option value="type">Tipo</option>
+              </select>
+            </div>
           </div>
         </div>
         <ul class="entry-list" id="entryList"></ul>
