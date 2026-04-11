@@ -60,12 +60,16 @@
             <span class="material-symbols-outlined">add_circle</span> Novo
           </button>
           
+          <div class="top-bar__actions" style="display:flex; gap:8px; align-items:center;">
+             <button id="btnSettings" class="btn-crud" title="Configurar GitHub">
+               <span class="material-symbols-outlined">settings</span>
+             </button>
+             <div id="githubStatus" class="brand-sub" style="background:var(--bg-card); display:none; border:1px solid var(--border);">Local</div>
+          </div>
+
           <div class="sort-wrap">
             <label>Ordenar:</label>
-            <button id="btnSettings" class="btn-crud" title="Configurar GitHub">
-        <span class="material-symbols-outlined">settings</span>
-      </button>
-      <div id="githubStatus" class="brand-sub" style="background:var(--bg-card); display:none;">Local</div>
+            <select id="sortSelect" class="filter-select filter-select--sm">
               <option value="name">Nome</option>
               <option value="level">Nível</option>
               <option value="type">Tipo</option>
