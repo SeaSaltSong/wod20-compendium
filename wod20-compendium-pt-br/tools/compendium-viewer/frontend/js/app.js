@@ -3,21 +3,21 @@
 const API_BASE = "http://localhost:8005/api";
 
 const PACK_FILES = [
-  { label: 'V20 Compêndio',        path: '../wod20-compendium-pt-br/packs/V20-Compendium.db', file: 'V20-Compendium.db' },
-  { label: 'W20 Compêndio',        path: '../wod20-compendium-pt-br/packs/W20-Compendium.db', file: 'W20-Compendium.db' },
-  { label: 'C20 Compêndio',        path: '../wod20-compendium-pt-br/packs/C20-Compendium.db', file: 'C20-Compendium.db' },
-  { label: 'Atores WoD20',         path: '../wod20-compendium-pt-br/packs/WoD20-Actors.db', file: 'WoD20-Actors.db' },
-  { label: 'Referência de Regras', path: '../wod20-compendium-pt-br/packs/WoD20-RulesReference.db', file: 'WoD20-RulesReference.db' },
-  { label: 'M20 Armas (Lâminas)',  path: '../wod20-compendium-pt-br/packs/Grandsome/M20-Weapons-Blades.db', file: 'Grandsome/M20-Weapons-Blades.db' },
-  { label: 'M20 Armas (Clubes)',   path: '../wod20-compendium-pt-br/packs/Grandsome/M20-Weapons-Clubs.db', file: 'Grandsome/M20-Weapons-Clubs.db' },
-  { label: 'M20 Armas (Fogo)',     path: '../wod20-compendium-pt-br/packs/Grandsome/M20-Weapons-Firearms.db', file: 'Grandsome/M20-Weapons-Firearms.db' },
-  { label: 'M20 Armas (Naturais)', path: '../wod20-compendium-pt-br/packs/Grandsome/M20-Weapons-Naturals.db', file: 'Grandsome/M20-Weapons-Naturals.db' },
-  { label: 'M20 Armas (Improv.)',  path: '../wod20-compendium-pt-br/packs/Grandsome/M20-Weapons-FistsImprovised.db', file: 'Grandsome/M20-Weapons-FistsImprovised.db' },
-  { label: 'M20 Armaduras',        path: '../wod20-compendium-pt-br/packs/Grandsome/M20-Armor.db', file: 'Grandsome/M20-Armor.db' },
-  { label: 'M20 Manobras',         path: '../wod20-compendium-pt-br/packs/Grandsome/M20-manoeuvres.db', file: 'Grandsome/M20-manoeuvres.db' },
-  { label: 'M20 Qualid./Def.',     path: '../wod20-compendium-pt-br/packs/Grandsome/M20-MeritsFlaws.db', file: 'Grandsome/M20-MeritsFlaws.db' },
-  { label: 'M20 Rotes Padrão',     path: '../wod20-compendium-pt-br/packs/Grandsome/M20-Standard-Rotes.db', file: 'Grandsome/M20-Standard-Rotes.db' },
-  { label: 'M20 Rotes Adicionais', path: '../wod20-compendium-pt-br/packs/Grandsome/M20-Additional-Rotes.db', file: 'Grandsome/M20-Additional-Rotes.db' },
+  { label: 'V20 Compêndio',        path: '../../../packs/V20-Compendium.db', file: 'V20-Compendium.db' },
+  { label: 'W20 Compêndio',        path: '../../../packs/W20-Compendium.db', file: 'W20-Compendium.db' },
+  { label: 'C20 Compêndio',        path: '../../../packs/C20-Compendium.db', file: 'C20-Compendium.db' },
+  { label: 'Atores WoD20',         path: '../../../packs/WoD20-Actors.db', file: 'WoD20-Actors.db' },
+  { label: 'Referência de Regras', path: '../../../packs/WoD20-RulesReference.db', file: 'WoD20-RulesReference.db' },
+  { label: 'M20 Armas (Lâminas)',  path: '../../../packs/Grandsome/M20-Weapons-Blades.db', file: 'Grandsome/M20-Weapons-Blades.db' },
+  { label: 'M20 Armas (Clubes)',   path: '../../../packs/Grandsome/M20-Weapons-Clubs.db', file: 'Grandsome/M20-Weapons-Clubs.db' },
+  { label: 'M20 Armas (Fogo)',     path: '../../../packs/Grandsome/M20-Weapons-Firearms.db', file: 'Grandsome/M20-Weapons-Firearms.db' },
+  { label: 'M20 Armas (Naturais)', path: '../../../packs/Grandsome/M20-Weapons-Naturals.db', file: 'Grandsome/M20-Weapons-Naturals.db' },
+  { label: 'M20 Armas (Improv.)',  path: '../../../packs/Grandsome/M20-Weapons-FistsImprovised.db', file: 'Grandsome/M20-Weapons-FistsImprovised.db' },
+  { label: 'M20 Armaduras',        path: '../../../packs/Grandsome/M20-Armor.db', file: 'Grandsome/M20-Armor.db' },
+  { label: 'M20 Manobras',         path: '../../../packs/Grandsome/M20-manoeuvres.db', file: 'Grandsome/M20-manoeuvres.db' },
+  { label: 'M20 Qualid./Def.',     path: '../../../packs/Grandsome/M20-MeritsFlaws.db', file: 'Grandsome/M20-MeritsFlaws.db' },
+  { label: 'M20 Rotes Padrão',     path: '../../../packs/Grandsome/M20-Standard-Rotes.db', file: 'Grandsome/M20-Standard-Rotes.db' },
+  { label: 'M20 Rotes Adicionais', path: '../../../packs/Grandsome/M20-Additional-Rotes.db', file: 'Grandsome/M20-Additional-Rotes.db' },
 ];
 
 let allEntries  = [];
