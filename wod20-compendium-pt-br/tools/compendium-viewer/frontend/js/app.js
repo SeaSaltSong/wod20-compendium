@@ -284,7 +284,10 @@ function startCooldown(seconds = 60) {
     cooldownTimer.textContent = remaining;
     if (remaining <= 0) {
       clearInterval(interval);
-      window.location.reload();
+      // Force refreshing the whole page with a timestamp to bypass browser cache
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now());
+      window.location.href = url.toString();
     }
   }, 1000);
 }
