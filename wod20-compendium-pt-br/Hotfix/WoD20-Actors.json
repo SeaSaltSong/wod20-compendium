@@ -1629,13 +1629,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640942623,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "29c3E9E9kTdPYxVo"
+      "_id": "29c3E9E9kTdPYxVo",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -3049,13 +3054,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942634,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "3ldqOLRDoS0kpLbP"
+      "_id": "3ldqOLRDoS0kpLbP",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -4402,13 +4412,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942642,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "4vhCpxPP9UESCzwt"
+      "_id": "4vhCpxPP9UESCzwt",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -5822,13 +5837,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942658,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "6d2yzvNeTwTcSmF5"
+      "_id": "6d2yzvNeTwTcSmF5",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -7242,13 +7262,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942666,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "6oSS6Y7hC9hPUN7m"
+      "_id": "6oSS6Y7hC9hPUN7m",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -8662,13 +8687,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942673,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "6y92uON8RsfR2fLD"
+      "_id": "6y92uON8RsfR2fLD",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -10082,13 +10112,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942680,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "7BfctLCN1iqTlOmd"
+      "_id": "7BfctLCN1iqTlOmd",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Piskie",
@@ -11702,13 +11737,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640942688,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "7Omi9LeFfewW6jZr"
+      "_id": "7Omi9LeFfewW6jZr",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Pooka",
@@ -13322,13 +13362,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640942696,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "7XL8tSFSBUxkE9yS"
+      "_id": "7XL8tSFSBUxkE9yS",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "WxgAS82Izl1HtLlG",
@@ -15072,13 +15117,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675324923093,
-        "modifiedTime": 1714640942711,
+        "modifiedTime": 1713931275668,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "7dKHo3AaE04N1nLI"
+      "_id": "7dKHo3AaE04N1nLI",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Sidhe (Arcadian)",
@@ -16692,13 +16742,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640942722,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "7qPsyWSmJc4bGvz9"
+      "_id": "7qPsyWSmJc4bGvz9",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "WxgAS82Izl1HtLlG",
@@ -18523,13 +18578,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675324923093,
-        "modifiedTime": 1714640942729,
+        "modifiedTime": 1713931275668,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "BYsXk4RImJyoEt6B"
+      "_id": "BYsXk4RImJyoEt6B",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -19943,13 +20003,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942737,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "CMDPxhdwIGY0Xpxj"
+      "_id": "CMDPxhdwIGY0Xpxj",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -21296,13 +21361,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942743,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "CSiYuuMCNrKEpZPP"
+      "_id": "CSiYuuMCNrKEpZPP",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -22716,13 +22786,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942751,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "CaYlAnCmkESuymOl"
+      "_id": "CaYlAnCmkESuymOl",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -24136,13 +24211,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942764,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "DcUyLt8hSL1gD5sZ"
+      "_id": "DcUyLt8hSL1gD5sZ",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -25489,13 +25569,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942771,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "HKZNJabWVqN7zAkN"
+      "_id": "HKZNJabWVqN7zAkN",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -26909,13 +26994,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1673789325092,
-        "modifiedTime": 1714640942778,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "J6gEPmkzsoQhFM69"
+      "_id": "J6gEPmkzsoQhFM69",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -28262,13 +28352,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942786,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "JFl0S558B62S2Ve5"
+      "_id": "JFl0S558B62S2Ve5",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -29615,13 +29710,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942795,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "JYCFfcixLReJgKu4"
+      "_id": "JYCFfcixLReJgKu4",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -31035,13 +31135,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942803,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "Mk5NAMFNjuU1pVXm"
+      "_id": "Mk5NAMFNjuU1pVXm",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Slaugh",
@@ -32655,13 +32760,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640942811,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "NOWnmjA8Q83ARjX1"
+      "_id": "NOWnmjA8Q83ARjX1",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -34075,13 +34185,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942826,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "QE3cIBbliZIDUGyw"
+      "_id": "QE3cIBbliZIDUGyw",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "WxgAS82Izl1HtLlG",
@@ -36223,13 +36338,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675324923093,
-        "modifiedTime": 1714640942837,
+        "modifiedTime": 1713931275668,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "Qm8IlxWYaXl9E0BW"
+      "_id": "Qm8IlxWYaXl9E0BW",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -37687,13 +37807,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942860,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "WdPDQ13C3szyfbhN"
+      "_id": "WdPDQ13C3szyfbhN",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -39040,13 +39165,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675257358599,
-        "modifiedTime": 1714640942870,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "X0tMOHndZ8qtq6QE"
+      "_id": "X0tMOHndZ8qtq6QE",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Clurichaun",
@@ -40660,13 +40790,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640942879,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "Xg4uuPLMffTdHmy9"
+      "_id": "Xg4uuPLMffTdHmy9",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -42013,13 +42148,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942888,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "YWAy7mo5dJ9d1F0t"
+      "_id": "YWAy7mo5dJ9d1F0t",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -43573,13 +43713,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942897,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "ac8GvCcVIkD6mBbc"
+      "_id": "ac8GvCcVIkD6mBbc",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -44993,13 +45138,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942912,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "bG9zo5dKqzZ1YsFN"
+      "_id": "bG9zo5dKqzZ1YsFN",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -46415,13 +46565,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1673789310294,
-        "modifiedTime": 1714640942920,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "btWHZXOgykSJNi25"
+      "_id": "btWHZXOgykSJNi25",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Satyr",
@@ -48035,13 +48190,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640942929,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "ck4M5RejpDhUuK8C"
+      "_id": "ck4M5RejpDhUuK8C",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -49455,13 +49615,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942937,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "dFgLlCxCtnTEsGua"
+      "_id": "dFgLlCxCtnTEsGua",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "WxgAS82Izl1HtLlG",
@@ -51721,13 +51886,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675324923093,
-        "modifiedTime": 1714640942944,
+        "modifiedTime": 1713931275668,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "eOzjuaqknFHQFUMs"
+      "_id": "eOzjuaqknFHQFUMs",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -53074,13 +53244,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942952,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "foAXsKQVmaz0NSN8"
+      "_id": "foAXsKQVmaz0NSN8",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -54494,13 +54669,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942969,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "g4b02IfK5sizpvAf"
+      "_id": "g4b02IfK5sizpvAf",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -55847,13 +56027,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640942987,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "hycbSjVDYOk9OWsv"
+      "_id": "hycbSjVDYOk9OWsv",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -57267,13 +57452,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640943000,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "i0WMeBxrNsZW9g32"
+      "_id": "i0WMeBxrNsZW9g32",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Nocker",
@@ -58887,13 +59077,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640943017,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "iHF3ko2odLtPSx9Z"
+      "_id": "iHF3ko2odLtPSx9Z",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -60307,13 +60502,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640943025,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "jpBaL1xSiQh2QLsq"
+      "_id": "jpBaL1xSiQh2QLsq",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -61727,13 +61927,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640943034,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "lCAuqchjxNDArI4x"
+      "_id": "lCAuqchjxNDArI4x",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Selkie",
@@ -63347,13 +63552,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640943042,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "mStq7SroLd3ixE37"
+      "_id": "mStq7SroLd3ixE37",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -64767,13 +64977,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1673789310294,
-        "modifiedTime": 1714640943057,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "mY84UxMaHpDbmrIl"
+      "_id": "mY84UxMaHpDbmrIl",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Boggan",
@@ -66385,13 +66600,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640943065,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "nld0j29IBeRq1vyS"
+      "_id": "nld0j29IBeRq1vyS",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -67805,13 +68025,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640943074,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "oVh030HaNxHDpORI"
+      "_id": "oVh030HaNxHDpORI",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Redcap",
@@ -69425,13 +69650,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640943082,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "pnsSSFk8vO0nEmcf"
+      "_id": "pnsSSFk8vO0nEmcf",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -70847,13 +71077,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1673789325092,
-        "modifiedTime": 1714640943090,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "qdBJni5UW7Uuj7As"
+      "_id": "qdBJni5UW7Uuj7As",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Troll",
@@ -72467,13 +72702,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640943098,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "t5BrnyNghv3NjLYg"
+      "_id": "t5BrnyNghv3NjLYg",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -73887,13 +74127,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640943115,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "uYRyXLu9eLFfa0YU"
+      "_id": "uYRyXLu9eLFfa0YU",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -75240,13 +75485,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640943122,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "xDxb3Rb1xOUDAJxh"
+      "_id": "xDxb3Rb1xOUDAJxh",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "folder": "XmVvKsemIpSMABXP",
@@ -76660,13 +76910,18 @@
       "flags": {},
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1675311444783,
-        "modifiedTime": 1714640943129,
+        "modifiedTime": 1713931425062,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "z99r3Q4TLmmihsMm"
+      "_id": "z99r3Q4TLmmihsMm",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     },
     {
       "name": "Eshu",
@@ -78280,13 +78535,18 @@
       },
       "_stats": {
         "systemId": "worldofdarkness",
-        "systemVersion": "3.3.5",
+        "systemVersion": "3.3.4",
         "coreVersion": "11.306",
         "createdTime": 1677306749017,
-        "modifiedTime": 1714640943138,
+        "modifiedTime": 1713931382621,
         "lastModifiedBy": "CZyj5tVpsqRvDFFc"
       },
-      "_id": "zSdU627XF6M2TvlD"
+      "_id": "zSdU627XF6M2TvlD",
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "CZyj5tVpsqRvDFFc": 3
+      }
     }
   ],
   "source": {

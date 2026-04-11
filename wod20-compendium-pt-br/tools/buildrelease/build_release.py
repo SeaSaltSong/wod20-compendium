@@ -4,11 +4,11 @@ import json
 from pathlib import Path
 
 def build_release():
-    # Paths relative to project root
-    project_root = Path(__file__).parent.parent.parent
+    # Paths relative to script location (Releases folder moved inside buildrelease)
+    project_root = Path(__file__).resolve().parent.parent.parent.parent
     source_folder_name = "wod20-compendium-pt-br"
     source_dir = project_root / source_folder_name
-    releases_dir = project_root / "Releases"
+    releases_dir = Path(__file__).resolve().parent / "Releases"
     module_json_path = source_dir / "module.json"
 
     # 1. Get version from module.json
