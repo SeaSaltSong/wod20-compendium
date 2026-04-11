@@ -303,7 +303,7 @@ async function loadPackEntries(pack) {
   setListState('loading', `Carregando ${pack.label}…`);
 
   try {
-    const res = await fetch(pack.path);
+    const res = await fetch(`${pack.path}?t=${Date.now()}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const text = await res.text();
