@@ -49,6 +49,8 @@ const settingsModal = g('settingsModal');
 const closeSettings = g('closeSettings');
 const saveSettings  = g('saveSettings');
 const clearSettings = g('clearSettings');
+const cooldownOverlay = g('cooldownOverlay');
+const cooldownTimer   = g('cooldownTimer');
 const recentSearchesListEl = g('recentSearchesList');
 
 const STORAGE_KEYS = {
@@ -270,6 +272,21 @@ function clearGitHubConfigUI() {
   settingsModal.style.display = 'none';
   loadGitHubConfig();
   toast("Configurações limpas. Usando modo Local.");
+}
+
+function startCooldown(seconds = 60) {
+  cooldownOverlay.style.display = 'flex';
+  let remaining = seconds;
+  cooldownTimer.textContent = remaining;
+  
+  const interval = setInterval(() => {
+    remaining--;
+    cooldownTimer.textContent = remaining;
+    if (remaining <= 0) {
+      clearInterval(interval);
+      window.location.reload();
+    }
+  }, 1000);
 }
 
 async function loadPackEntries(pack) {
@@ -842,11 +859,9 @@ btnEdit.addEventListener('click', async () => {
               const cleanPath = activePack.file;
               const fullPath = GITHUB_CONFIG.basePath ? `${GITHUB_CONFIG.basePath}/packs/${cleanPath}` : `packs/${cleanPath}`;
               await commitToGitHub(fullPath, jsonl, `Edit: ${itemData.name}`);
-              toast("✓ Salvo no GitHub!");
+              toast("✓ Salvo no GitHub! Sincronizando...");
               isEditMode = false;
-              activeEntry = itemData;
-              applyFilters();
-              showDetail(activeEntry);
+              startCooldown(60);
             } else {
               const resp = await fetch(API_BASE+'/save', {
                   method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -890,11 +905,8 @@ btnDelete.addEventListener('click', async () => {
       const cleanPath = activePack.file;
       const fullPath = GITHUB_CONFIG.basePath ? `${GITHUB_CONFIG.basePath}/packs/${cleanPath}` : `packs/${cleanPath}`;
       await commitToGitHub(fullPath, jsonl, `Delete: ${activeEntry.name}`);
-      toast("✓ Deletado no GitHub!");
-      activeEntry = null;
-      detailContentEl.hidden = true;
-      detailPlaceholderEl.hidden = false;
-      renderList();
+      toast("✓ Deletado no GitHub! Sincronizando...");
+      startCooldown(60);
     } else {
       const res = await fetch(`${API_BASE}/delete`, {
         method: 'POST',
