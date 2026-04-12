@@ -1,125 +1,154 @@
-import os
-import sys
+import argparse
 import json
+import logging
 import re
-
-# Add script directory to path for local utility imports
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import sys
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any, Final, Optional
 
 # Import our utilities
-from utils.db_handler import load_db, save_db, get_db_files
-from utils.argon_handler import translate_text, apply_terminology, init_argos
-from utils.pdf_extractor import PDFExtractor
-from utils.backup_handler import create_backup
+# We keep these as they are, but ensure they are discoverable
+sys.path.append(str(Path(__file__).parent))
 
-# Configuration Paths (Relative to this script)
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-CONFIG_PATH = os.path.join(BASE_DIR, "translation_config.json")
-TERMINOLOGY_PATH = os.path.join(BASE_DIR, "data", "terminology.json")
-SYSTEM_TRANS_PATH = os.path.join(BASE_DIR, "data", "system_translations.json")
-PENDING_TRANS_PATH = os.path.join(BASE_DIR, "data", "pending_translations.json")
-# BASE_DIR is .../wod20-compendium-pt-br/tools/translation
-MODULE_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "..")) # .../wod20-compendium-pt-br
-PROJECT_DIR = os.path.abspath(os.path.join(MODULE_DIR, "..")) # .../wod20-compendium
+try:
+    from utils.argon_handler import apply_terminology, init_argos, translate_text
+    from utils.backup_handler import create_backup
+    from utils.db_handler import get_db_files, load_db, save_db
+    from utils.pdf_extractor import PDFExtractor
+except ImportError as e:
+    print(f"Error: Failed to import utilities. Ensure you are running from the tool directory. {e}")
+    sys.exit(1)
 
-SRC_DIR = os.path.join(PROJECT_DIR, "packs")
-OUT_DIR = os.path.join(MODULE_DIR, "packs")
-BACKUP_DIR = os.path.join(MODULE_DIR, "backups")
+# Configure Logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    datefmt="%H:%M:%S",
+    handlers=[logging.StreamHandler(sys.stdout)],
+)
+logger = logging.getLogger("wod20_trans")
 
+class TranslationConfig:
+    """Centralized configuration and path management."""
+    def __init__(self, base_dir: Path):
+        self.base_dir: Final[Path] = base_dir
+        self.config_path: Final[Path] = base_dir / "translation_config.json"
+        self.data_dir: Final[Path] = base_dir / "data"
+        
+        # Project structure paths
+        self.module_dir: Final[Path] = (base_dir / ".." / "..").resolve()
+        self.project_dir: Final[Path] = (self.module_dir / "..").resolve()
+        
+        # Data paths
+        self.src_dir: Final[Path] = self.project_dir / "packs"
+        self.out_dir: Final[Path] = self.module_dir / "packs"
+        self.backup_dir: Final[Path] = self.module_dir / "backups"
+        self.hotfix_dir: Final[Path] = self.module_dir / "Hotfix"
+        
+        # Terminology paths
+        self.terminology_path: Final[Path] = self.data_dir / "terminology.json"
+        self.system_trans_path: Final[Path] = self.data_dir / "system_translations.json"
+        self.pending_trans_path: Final[Path] = self.data_dir / "pending_translations.json"
+        
+        self.settings: dict[str, Any] = self._load_settings()
+
+    def _load_settings(self) -> dict[str, Any]:
+        if not self.config_path.exists():
+            logger.warning(f"Configuration file not found: {self.config_path}")
+            return {}
+        try:
+            with self.config_path.open("r", encoding="utf-8") as f:
+                return json.load(f)
+        except json.JSONDecodeError as e:
+            logger.error(f"Failed to parse config JSON: {e}")
+            return {}
 
 class TranslationPipeline:
-    def __init__(self):
-        self.config = self._load_json(CONFIG_PATH)
-        self.terminology = self._load_terminology()
-        
-        self.pdf_cache = {}
-        
-        # Mapping for categories
-        self.cat_map = self.config.get("sections", {})
-        
-    def _load_json(self, path):
-        if not os.path.exists(path):
-            # Try absolute path relative to project root
-            root_path = os.path.join(os.getcwd(), path)
-            if not os.path.exists(root_path):
-                print(f"Aviso: Arquivo não encontrado - {path}")
-                return {}
-            path = root_path
-            
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
+    def __init__(self, config: TranslationConfig):
+        self.config = config
+        self.terminology: dict[str, dict[str, str]] = self._load_terminology()
+        self.pdf_cache: dict[str, Any] = {}
+        self.cat_map: Mapping[str, str] = config.settings.get("sections", {})
 
-    def _load_terminology(self):
-        term_map = {}
-        # Load order: terminology.json -> system_translations.json -> pending_translations.json
-        # Later files overwrite earlier ones
+    def _load_json(self, path: Path) -> dict[str, Any]:
+        if not path.exists():
+            logger.debug(f"File not found for reading: {path}")
+            return {}
+            
+        try:
+            with path.open("r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception as e:
+            logger.error(f"Error reading JSON at {path}: {e}")
+            return {}
+
+    def _load_terminology(self) -> dict[str, dict[str, str]]:
+        term_map: dict[str, dict[str, str]] = {}
         paths = [
-            TERMINOLOGY_PATH, 
-            SYSTEM_TRANS_PATH,
-            PENDING_TRANS_PATH
+            self.config.terminology_path, 
+            self.config.system_trans_path,
+            self.config.pending_trans_path
         ]
         
         for path in paths:
-            if os.path.exists(path):
-                with open(path, 'r', encoding='utf-8') as f:
-                    try:
-                        data = json.load(f)
-                    except json.JSONDecodeError:
-                        print(f"Erro: Falha ao ler JSON em {path}")
-                        continue
-                        
-                    # Handle both categorized and flat dictionaries
-                    # If it's the large terminology.json, it's categorized (name, description, etc.)
-                    # If it's a manual simple translation file, it might just be a flat dict of names
-                    
-                    # Heuristic: if any value is a dict, it's probably categorized
-                    is_categorized = any(isinstance(v, dict) for v in data.values())
-                    
-                    if is_categorized:
-                        for category, mapping in data.items():
-                            if category not in term_map:
-                                term_map[category] = {}
-                            for k, v in mapping.items():
-                                if v and str(v).strip():
-                                    term_map[category][k] = v
-                    else:
-                        # Flat dictionary - assume "name" category
-                        if "name" not in term_map:
-                            term_map["name"] = {}
-                        for k, v in data.items():
+            if data := self._load_json(path):
+                # Heuristic: if any value is a dict, it's probably categorized
+                is_categorized = any(isinstance(v, dict) for v in data.values())
+                
+                if is_categorized:
+                    for category, mapping in data.items():
+                        if category not in term_map:
+                            term_map[category] = {}
+                        for k, v in mapping.items():
                             if v and str(v).strip():
-                                term_map["name"][k] = v
+                                term_map[category][k] = v
+                else:
+                    # Flat dictionary - assume "name" category
+                    if "name" not in term_map:
+                        term_map["name"] = {}
+                    for k, v in data.items():
+                        if v and str(v).strip():
+                            term_map["name"][k] = v
                                 
         return term_map
 
-    def prepare_pdf(self):
-        pdf_path = self.config.get("pdf_settings", {}).get("default_pdf_path")
+    def prepare_pdf(self) -> None:
+        pdf_settings = self.config.settings.get("pdf_settings", {})
+        pdf_path_str = pdf_settings.get("default_pdf_path")
         
-        # Resolve the relative path "wod20-.../data/file.pdf" into an absolute path correctly
-        if pdf_path and not os.path.isabs(pdf_path):
-            basename = os.path.basename(pdf_path)
-            # Try to build absolute path from BASE_DIR/data
-            possible_path = os.path.join(BASE_DIR, "data", basename)
-            if os.path.exists(possible_path):
+        if not pdf_path_str:
+            logger.warning("No PDF path configured. Skipping PDF extraction.")
+            return
+
+        pdf_path = Path(pdf_path_str)
+        # Resolve path
+        if not pdf_path.is_absolute():
+            # Try BASE_DIR/data or PROJECT_ROOT
+            possible_path = self.config.data_dir / pdf_path.name
+            if possible_path.exists():
                 pdf_path = possible_path
             else:
-                pdf_path = os.path.join(PROJECT_DIR, pdf_path)
+                pdf_path = (self.config.project_dir / pdf_path).resolve()
             
-        if not pdf_path or not os.path.exists(pdf_path):
-            print(f"Aviso: PDF não encontrado em {pdf_path}. Usando apenas tradução automática.")
+        if not pdf_path.exists():
+            logger.warning(f"PDF not found at {pdf_path}. Automatic translation only.")
             return
         
-        print(f"--- Indexando PDF Oficial: {os.path.basename(pdf_path)} ---", flush=True)
-        extractor = PDFExtractor(pdf_path)
-        self.pdf_cache = extractor.extract_sections(self.cat_map)
-        print(f"--- Indexação concluída: {len(self.pdf_cache)} itens encontrados ---", flush=True)
+        logger.info(f"--- Indexing Official PDF: {pdf_path.name} ---")
+        try:
+            extractor = PDFExtractor(str(pdf_path))
+            self.pdf_cache = extractor.extract_sections(self.cat_map)
+            logger.info(f"--- Indexing complete: {len(self.pdf_cache)} items found ---")
+        except Exception as e:
+            logger.error(f"Failed to process PDF: {e}")
 
     def translate_name(self, name: str) -> str:
         if not name or not isinstance(name, str):
             return name
         
         # 1. Separate prefix (bullets, symbols)
-        prefix_match = re.match(r'^([○●•·\s\d○]+|[\u25cb\u25cf\u2022\u00b7\u25cb]+)', name)
+        prefix_match = re.match(r"^([○●•·\s\d○]+|[\u25cb\u25cf\u2022\u00b7\u25cb]+)", name)
         prefix = prefix_match.group(1) if prefix_match else ""
         base_name = name[len(prefix):].strip()
         
@@ -140,56 +169,48 @@ class TranslationPipeline:
                 return prefix + v
 
         # 4. Fallback: Terminology replacement using regex on the full name
-        # (This handles names that are part of a larger string)
         return apply_terminology(name, self.terminology)
 
     def _regex_merits_flaws(self, name: str) -> str:
         # Pattern: (3pt. Merit) -> (Qualidade de 3 pts.)
-        pattern_merit = re.compile(r'\((.*?)(pt\.\s*Merit)\)', re.IGNORECASE)
-        def repl_merit(m):
+        # Optimized with simplified logic
+        def repl(m: re.Match) -> str:
             pts = m.group(1).strip()
-            sufixo = "pt." if pts == "1" else "pts."
-            return f"(Qualidade de {pts} {sufixo})"
+            label = "Qualidade" if "Merit" in m.group(0) else "Defeito"
+            suffix = "pt." if pts == "1" else "pts."
+            return f"({label} de {pts} {suffix})"
             
-        pattern_flaw = re.compile(r'\((.*?)(pt\.\s*Flaw)\)', re.IGNORECASE)
-        def repl_flaw(m):
-            pts = m.group(1).strip()
-            sufixo = "pt." if pts == "1" else "pts."
-            return f"(Defeito de {pts} {sufixo})"
-        
-        new_name = pattern_merit.sub(repl_merit, name)
-        new_name = pattern_flaw.sub(repl_flaw, new_name)
-        return new_name
+        pattern = re.compile(r"\((.*?)(pt\.\s*(?:Merit|Flaw))\)", re.IGNORECASE)
+        return pattern.sub(repl, name)
 
-    def process_all_packs(self):
+    def process_all_packs(self) -> None:
         # 1. Get files from source directory
-        all_db_files = get_db_files(SRC_DIR)
+        all_db_files = get_db_files(str(self.config.src_dir))
         
         # 2. Filter if configuration specifies target databases
-        target_list = self.config.get("global_settings", {}).get("target_databases", [])
+        target_list = self.config.settings.get("global_settings", {}).get("target_databases", [])
         if target_list:
-            # Match files that are in the target_list (check basename)
-            db_files = [f for f in all_db_files if os.path.basename(f) in target_list]
+            db_files = [f for f in all_db_files if Path(f).name in target_list]
         else:
             db_files = all_db_files
 
-        print(f"Arquivos para processar: {len(db_files)} (de {len(all_db_files)} total).", flush=True)
+        logger.info(f"Files to process: {len(db_files)} (from {len(all_db_files)} total).")
         if target_list:
-            print(f"Filtrando apenas por: {', '.join(target_list)}", flush=True)
+            logger.info(f"Filtering only by: {', '.join(target_list)}")
         
         init_argos()
         
         for rel_path in db_files:
-            src_path = os.path.join(SRC_DIR, rel_path)
-            dst_path = os.path.join(OUT_DIR, rel_path)
+            src_path = self.config.src_dir / rel_path
+            dst_path = self.config.out_dir / rel_path
             
-            print(f"\n>> Processando: {rel_path}", flush=True)
-            entries = load_db(src_path)
+            logger.info(f"\n>> Processing: {rel_path}")
+            entries = load_db(str(src_path))
             
             existing_dst = {}
-            if os.path.exists(dst_path):
-                existing_dst = load_db(dst_path)
-                print(f"   [CACHE] Arquivo de destino encontrado com {len(existing_dst)} itens. Verificando traduções existentes...", flush=True)
+            if dst_path.exists():
+                existing_dst = load_db(str(dst_path))
+                logger.debug(f"[CACHE] Target file found with {len(existing_dst)} items.")
             
             translated_entries = {}
             skipped = 0
@@ -206,45 +227,43 @@ class TranslationPipeline:
                     desc = dst_entry.get("system", {}).get("description", "")
                     
                     if self._is_already_pt(desc):
-                        # Force update the name even if we skip the description
                         dst_entry["name"] = translated_name
                         translated_entries[_id] = dst_entry
                         can_skip = True
                         skipped += 1
                 
                 if not can_skip:
-                    # Full translation
                     new_entry = self.translate_entry(entry)
-                    # Use the name we already translated
                     new_entry["name"] = translated_name
                     translated_entries[_id] = new_entry
                     translated_count += 1
                     
                 if i % 10 == 0 or i == total:
-                    print(f"   - Progresso: {i}/{total} ({int(i/total*100)}%) - {skipped} ignorados, {translated_count} traduzidos", flush=True)
+                    pct = int(i/total*100)
+                    logger.info(f"   - Progress: {i}/{total} ({pct}%) - {skipped} skipped, {translated_count} translated")
                 
-            save_db(dst_path, translated_entries, list(entries.keys()))
-            print(f"   [OK] Salvo em: {dst_path} (Novos Traduzidos: {translated_count})", flush=True)
+            save_db(str(dst_path), translated_entries, list(entries.keys()))
+            logger.info(f"   [OK] Saved to: {dst_path} (New Translated: {translated_count})")
 
     def _is_already_pt(self, text: str) -> bool:
         if not text or len(text.strip()) < 10:
-            return True # Ignorar textos vazios ou minúsculos
+            return True # Ignore empty or trivial text
             
-        # Remover HTML básico para análise
-        clean = re.sub(r'<[^>]+>', ' ', text)
-        clean = re.sub(r'\s+', ' ', clean).strip()
-        if len(clean) < 10: return True
+        # Remove basic HTML for analysis
+        clean = re.sub(r"<[^>]+>", " ", text)
+        clean = re.sub(r"\s+", " ", clean).strip()
+        if len(clean) < 10:
+            return True
         
         try:
             from langdetect import detect
-            return detect(clean) == 'pt'
+            return detect(clean) == "pt"
         except Exception:
-            # Fallback se langdetect falhar (ex: só números ou caracteres especiais)
-            # Verifica palavras comuns do português
-            pt_keywords = [' o ', ' a ', ' os ', ' as ', ' um ', ' uma ', ' de ', ' do ', ' da ', ' com ', ' em ']
+            # Fallback if langdetect fails
+            pt_keywords = [" o ", " a ", " os ", " as ", " um ", " uma ", " de ", " do ", " da ", " com ", " em "]
             return any(k in f" {clean.lower()} " for k in pt_keywords)
 
-    def translate_entry(self, entry: dict) -> dict:
+    def translate_entry(self, entry: dict[str, Any]) -> dict[str, Any]:
         new_entry = dict(entry)
         original_name = entry.get("name", "")
         translated_name = self.translate_name(original_name)
@@ -253,8 +272,7 @@ class TranslationPipeline:
         
         # Try to find in PDF cache
         clean_name = translated_name.lower().strip()
-        # Remove dots/circles for lookup
-        clean_name = re.sub(r'^[○●•·\s]+', '', clean_name)
+        clean_name = re.sub(r"^[○●•·\s]+", "", clean_name)
         
         found_in_pdf = False
         if clean_name in self.pdf_cache:
@@ -270,11 +288,6 @@ class TranslationPipeline:
                 sys_data["description"] += f"<p><b>Sistema:</b> {pdf_data['system']}</p>"
             
             new_entry["system"] = sys_data
-            
-            # Safe print for console
-            # safe_orig = original_name.replace('●', '').replace('○', '').strip()
-            # safe_trans = translated_name.replace('●', '').replace('○', '').strip()
-            # print(f"      [PDF MATCH] {safe_orig} -> {safe_trans}", flush=True)
         
         if not found_in_pdf:
             # Fallback to Argos
@@ -290,23 +303,84 @@ class TranslationPipeline:
             new_entry["system"] = sys_data
             
             # Print status cleaning bullets for safe console output
-            safe_orig = original_name.replace('●', '').replace('○', '').strip()
-            safe_trans = translated_name.replace('●', '').replace('○', '').strip()
-            print(f"      [ARGOS FALLBACK] {safe_orig} -> {safe_trans}        ", end='\r')
+            safe_orig = original_name.replace("●", "").replace("○", "").strip()
+            safe_trans = translated_name.replace("●", "").replace("○", "").strip()
+            logger.debug(f"      [ARGOS FALLBACK] {safe_orig} -> {safe_trans}")
             
         return new_entry
 
-def main():
-    # Workaround for imports when running from tools/translation
-    sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+    def translate_folders(self, json_path: Path, out_path: Optional[Path] = None) -> None:
+        """Translates only the 'name' field in the 'folders' array of a JSON file."""
+        if not json_path.exists():
+            logger.error(f"JSON file not found at {json_path}")
+            return
+
+        logger.info(f"\n>> Translating folders in: {json_path.name}")
+        data = self._load_json(json_path)
+        
+        if "folders" not in data or not isinstance(data["folders"], list):
+            logger.warning(f"No 'folders' array found in {json_path}")
+            return
+
+        init_argos()
+        translated_count = 0
+        
+        for folder in data["folders"]:
+            original_name = folder.get("name", "")
+            if original_name:
+                translated_name = self.translate_name(original_name)
+                if translated_name != original_name:
+                    folder["name"] = translated_name
+                    translated_count += 1
+        
+        # Determine output path
+        final_out = out_path if out_path else json_path
+            
+        try:
+            with final_out.open("w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+            logger.info(f"   [OK] {translated_count} folders translated and saved to: {final_out}")
+        except Exception as e:
+            logger.error(f"Failed to save translated JSON: {e}")
+
+    def process_all_jsons(self, hotfix_dir: Path) -> None:
+        """Processes all JSON files in the specified directory for folder translation."""
+        if not hotfix_dir.exists():
+            logger.error(f"Hotfix directory not found at {hotfix_dir}")
+            return
+
+        json_files = list(hotfix_dir.glob("*.json"))
+        logger.info(f"Found {len(json_files)} JSON files in {hotfix_dir}")
+        
+        for json_file in json_files:
+            self.translate_folders(json_file)
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="WoD20 Compendium Translation Pipeline")
+    parser.add_argument("--folders", help="Translate folder names in a specific JSON file")
+    parser.add_argument("--all-folders", action="store_true", help="Translate folder names in ALL JSONs in Hotfix folder")
+    parser.add_argument("--db", action="store_true", help="Translate .db packs (default behavior)")
+    parser.add_argument("--debug", action="store_true", help="Enable debug logging")
     
-    # 1. Create backup of current Portuguese packs before starting
-    create_backup(OUT_DIR, BACKUP_DIR)
+    args = parser.parse_args()
+
+    if args.debug:
+        logger.setLevel(logging.DEBUG)
+
+    base_dir = Path(__file__).parent.resolve()
+    config = TranslationConfig(base_dir)
+    pipeline = TranslationPipeline(config)
     
-    pipeline = TranslationPipeline()
-    pipeline.prepare_pdf()
-    pipeline.process_all_packs()
-    print("\n\n[OK] Processo de tradução concluído com sucesso!")
+    if args.folders:
+        pipeline.translate_folders(Path(args.folders))
+    elif args.all_folders:
+        pipeline.process_all_jsons(config.hotfix_dir)
+    else:
+        # Default behavior: Process DB packs
+        create_backup(str(config.out_dir), str(config.backup_dir))
+        pipeline.prepare_pdf()
+        pipeline.process_all_packs()
+        logger.info("\n\n[OK] Translation process completed successfully!")
 
 if __name__ == "__main__":
     main()
