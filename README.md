@@ -1,5 +1,8 @@
 # Future of the Compendium
-Sorry for the hiatus and inactivity. I have not been running World of Darkness, so I have not been updating the compendium. However, i did recently join some games, and my storyteller of those games is running most of the systems, including the fan lines such as Princess: the Hopeful and Exalted vs. World of Darkness. You can find it here:
+Sorry for the hiatus and inactivity. I have not been running World of Darkness, so I have not been updating the compendium. However, i did recently join some games, and my storyteller of those games is running most of the systems, including the fan lines such as Princess: the Hopeful and Exalted vs. World of Darkness.
+
+You can find it here:
+
 https://github.com/visionarywheelgames/wod20-compendiums
 
 # WoD20-Compendium
